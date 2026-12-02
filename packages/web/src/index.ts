@@ -121,12 +121,16 @@ function graph() {
       }
       {
         const td = document.createElement("td");
-        const time = groupedData[test][framework] ?? 0;
-        const img = document.createElement("img");
-        img.src = `pngs/${colors[frameworkIndex]}.png`;
-        img.style.width = Math.floor((800 * time) / maxTime) + "px";
-        img.style.height = "20px";
-        td.appendChild(img);
+        const time = groupedData[test][framework];
+        if (time === undefined) {
+          td.innerText = "Not measured";
+        } else {
+          const img = document.createElement("img");
+          img.src = `pngs/${colors[frameworkIndex]}.png`;
+          img.style.width = Math.floor((800 * time) / maxTime) + "px";
+          img.style.height = "20px";
+          td.appendChild(img);
+        }
         tr.appendChild(td);
       }
 
