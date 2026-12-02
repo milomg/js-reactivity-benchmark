@@ -14,6 +14,10 @@ $ pnpm bench
 - Tracks garbage collection overhead per test
 - Outputs a csv file for easy integration with other tools.
 
+The reader benchmarks report milliseconds per 1,000 updates. They time writes after 0, 100 or 1,000 effects have been disposed, and writes with one live reader while 0, 100 or 1,000 previously read computeds remain reachable without subscribers. An adapter whose cleanup leaves effects active skips the disposal measurements with nonzero reader counts.
+
+The projected-field cases replace a record on every record write. The field changes on one write in twenty and has 1, 100 or 1,000 readers. A second variant alternates record writes with writes to one reader’s local signal. Setup, cleanup and output checks run outside the timer.
+
 Current reactivity benchmarks ([S.js](https://github.com/adamhaile/S/blob/master/bench/bench.js), [CellX](https://github.com/Riim/cellx/blob/master/perf/perf.html)) are focused on creation time, and update time for a static graph. Additionally, existing benchmarks aren't very configurable, and don't test for dynamic dependencies. We've created a new benchmark that allows library authors to compare their frameworks against each other, and against the existing benchmarks, as well as against a new configurable benchmark with dynamically changing sources.
 
 We're also working on enabling consistent logging and efficient tracking of GC time across all benchmarks.
